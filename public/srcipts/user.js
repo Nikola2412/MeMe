@@ -17,8 +17,22 @@ const videos = document.querySelector('.videos');
 const memes = document.querySelector('.desni .memes')
 const urlParams = new URLSearchParams(window.location.search);
 let mode = urlParams.get('mode') === 'meme' ? 'meme' : 'video';
+updateModeTabs();
 pozovi();
 
+function updateModeTabs() {
+    const tabs = [
+        [document.querySelector('.meni .vid'), 'video'],
+        [document.querySelector('.meni .mim'), 'meme']
+    ];
+
+    tabs.forEach(([tab, tabMode]) => {
+        if (!tab) return;
+        const isActive = mode === tabMode;
+        tab.classList.toggle('is-active', isActive);
+        tab.setAttribute('aria-pressed', String(isActive));
+    });
+}
 
 function addVideo(data){
     memes.replaceChildren();
@@ -89,5 +103,6 @@ function change(set){
     url = url.toString();
     window.history.replaceState({url: url}, null, url);
     mode = set;
+    updateModeTabs();
     pozovi();
 }   
