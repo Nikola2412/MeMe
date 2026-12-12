@@ -1,111 +1,89 @@
-let levi = document.querySelector('.levi');
+const sidebar = document.querySelector('.levi');
+const searchInput = document.querySelector('.search');
+const closeSearchButton = document.querySelector('.close');
+const accountOptions = document.querySelector('.desni .options');
 
-document.querySelector('.lines').addEventListener('click',el=>{
-
-    if(window.screen.width < 450){
-        promeni();
-        if(levi.style.marginLeft =='0px')
-            levi.style.marginLeft ='-100px';
-        else
-            levi.style.marginLeft  = '0'
-
-    }
-    else{
-        levi.style.marginLeft  = '0'
-        if(levi.className.split(' ')[1] == 'produzen'){
-            promeni();
-        }
-        else{
-            levi.className = 'levi produzen'
-        }
-    }
-});
-
-
-function promeni(){
-    levi.className = 'levi skracen';
+function collapseSidebar() {
+    if (!sidebar) return;
+    sidebar.className = 'levi skracen';
+    sidebar.style.marginLeft = '';
 }
 
-function resize() {
+function toggleSidebar() {
+    if (!sidebar) return;
 
-}
-if(window.screen.width < 450)
-    promeni();
-
-var input = document.querySelector('.search');
-input.addEventListener("keypress", el=> {
-    if (el.key === "Enter") {
-        el.preventDefault();
-        alert('Jos je u izradi');
-    }
-});
-
-let close = document.querySelector('.close');
-function out(el){
-    if(window.innerWidth > 814)
+    if (window.innerWidth < 450) {
+        sidebar.classList.toggle('produzen');
+        sidebar.classList.toggle('skracen');
+        sidebar.style.marginLeft = sidebar.classList.contains('produzen') ? '0' : '-220px';
         return;
-    document.querySelectorAll('.nav div').forEach(div=>{
-        div.style.display = 'flex';
-    });
-    el.style.display='none';
-    el.value='';
-    close.style.display = 'none';
+    }
+
+    const isExpanded = sidebar.classList.contains('produzen');
+    sidebar.className = `levi ${isExpanded ? 'skracen' : 'produzen'}`;
 }
 
-document.querySelector('.lupa').addEventListener('click',el=>{
-    document.querySelector('.search').style.display = 'block';
-    document.querySelector('.close').style.display = 'block';
-    document.querySelectorAll('.nav > div').forEach(div=>{
-        div.style.display = 'none';
+function closeSearch() {
+    if (!searchInput) return;
+
+    searchInput.value = '';
+    searchInput.style.display = '';
+    closeSearchButton.style.display = 'none';
+    document.querySelectorAll('.nav > div').forEach((element) => {
+        element.style.display = '';
     });
-});
-close.addEventListener('click',el=>{
-    out(document.querySelector('.search'));
-});
-
-document.querySelector('.nalog').addEventListener('click',el=>{
-    let options = document.querySelector('.desni .options');
-    if(options.style.marginRight=='20px')
-        options.style.marginRight = '-170px';
-    else{
-        options.style.marginRight = '20px';
-    }
-
-});
-
-window.onorientationchange = (event) => {
-    promeni();
-    if (window.screen.width >= 450) {
-        levi.style.display = 'block';
-        levi.style.marginLeft ='0px'
-    }
-};
-
-window.onload = (event) => {
-    let os = navigator.userAgent;
-    if (os.search('Windows')!==-1){
-    }
-    else if (os.search('Mac')!==-1){
-    }
-    else if (os.search('Linux')!==-1 && os.search('X11')!==-1){
-    }
-    else if (os.search('Android')!==-1){
-    }
-}
-/*
-window.onresize = (event) =>{
-    if(window.screen.width <= 815)
-        return;
-    document.querySelectorAll('.nav div').forEach(div=>{
-        div.style.display = 'flex';
-    });
-    document.querySelector('.search').style.display =  'block';
-    document.querySelector('.close').style.display =  'none';
-    document.querySelector('.lupa').style.display =  'none';
-    
 }
 
-document.querySelectorAll('img').forEach(img=>{
-    img.draggable = false;
-})
-*/
+document.querySelector('.lines')?.addEventListener('click', toggleSidebar);
+
+searchInput?.addEventListener('keypress', (event) => {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        filterCurrentPage(searchInput.value);
+    }
+});
+searchInput?.addEventListener('input', () => filterCurrentPage(searchInput.value));
+
+function filterCurrentPage(query) {
+    const normalizedQuery = query.trim().toLowerCase();
+    const cards = document.querySelectorAll('.video, .memes a, .templates a');
+
+    cards.forEach((card) => {
+        const searchableText = card.textContent.toLowerCase();
+        const hasMatchingImageName = card.querySelector('img')?.alt?.toLowerCase().includes(normalizedQuery);
+        card.hidden = normalizedQuery.length > 0 && !searchableText.includes(normalizedQuery) && !hasMatchingImageName;
+    });
+}
+
+document.querySelector('.lupa')?.addEventListener('click', () => {
+    if (window.innerWidth > 814) return;
+
+    document.querySelectorAll('.nav > div').forEach((element) => {
+        element.style.display = 'none';
+    });
+    searchInput.style.display = 'block';
+    closeSearchButton.style.display = 'grid';
+    searchInput.focus();
+});
+
+closeSearchButton?.addEventListener('click', closeSearch);
+
+document.querySelector('.account-button')?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    if (!accountOptions) return;
+
+    const isOpen = accountOptions.style.marginRight === '20px';
+    accountOptions.style.marginRight = isOpen ? '-238px' : '20px';
+});
+
+document.addEventListener('click', (event) => {
+    if (accountOptions && !accountOptions.contains(event.target) && !event.target.closest('.account-button')) {
+        accountOptions.style.marginRight = '-238px';
+    }
+});
+
+window.addEventListener('orientationchange', collapseSidebar);
+
+if (window.innerWidth < 450) {
+    collapseSidebar();
+}

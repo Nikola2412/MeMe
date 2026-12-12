@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="./style/hover.css">
     <link rel="stylesheet" href="./style/theme.css">
     <link rel="stylesheet" href="./style/upload_video.css">
+    <link rel="stylesheet" href="./style/modern.css">
     <%-include('icons')%>
     <title>Me||Me</title>
 
@@ -23,10 +24,23 @@
         <div class="desni">
             <%-include('options')%>
             <div class="container2">
-
-                
-                <!--Verovatno isto kao i za mim ali jedan mim ji textboxove za naziv-->
-
+                <form id="videoForm" class="upload-card" action="/upload_video" method="post" enctype="multipart/form-data">
+                    <div class="upload-heading">
+                        <p class="eyebrow">Create</p>
+                        <h1>Upload a video</h1>
+                        <p>Add a title and choose a video file.</p>
+                    </div>
+                    <label class="field-label" for="video-title">Title</label>
+                    <input class="text-field" id="video-title" name="title" type="text" maxlength="100" required>
+                    <label class="dropzone file-dropzone" for="video-file">
+                        <img src="./ico/add-video.png" alt="">
+                        <strong>Choose a video</strong>
+                        <span id="video-file-name">MP4 or another supported video format</span>
+                    </label>
+                    <input id="video-file" name="video" type="file" accept="video/*" required hidden>
+                    <button id="video-submit" class="primary-button send" type="submit">Upload video</button>
+                    <p id="video-status" class="form-status" aria-live="polite"></p>
+                </form>
             </div>
         </div>
     </div>

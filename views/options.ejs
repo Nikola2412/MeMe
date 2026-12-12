@@ -1,64 +1,44 @@
-<div class="options">
+<nav class="options" aria-label="Account menu">
     <ul>
         <li>
-            <a href="/myAcc?mode=video">
-                <button>
-                    <img src="./images/profile.png" alt="" style="border-radius: 50%;">
-                    <%= sesia.username || 'User'%>
-                </button>
+            <a class="options-link account-menu-link" href="/myAcc?mode=video">
+                <img class="account-avatar" src="./images/profile.png" alt="">
+                <span class="options-label"><%= sesia.username || 'User' %></span>
             </a>
         </li>
-        <% if(!sesia.loggedin){%>
-        <li>
-            <a href="/login">
-                <button class=""onclick=''>
+        <% if (!sesia.loggedin) { %>
+            <li>
+                <a class="options-link" href="/login">
                     <img src="./ico/log-in.png" alt="">
-                    login
-                </button>
-            </a>
-        </li>
+                    <span class="options-label">Login</span>
+                </a>
+            </li>
         <% } %>
-        <% if(sesia.loggedin) {%>
-        <li>
-            <a href="/upload_meme">
-                <button class=""onclick=''>
+        <% if (sesia.loggedin) { %>
+            <li>
+                <a class="options-link" href="/upload_meme">
                     <img src="./ico/add-image.png" alt="">
-                    Upload meme
-                </button>
-            </a>
-        </li>
-        <li>
-            <a href="/upload_video">
-                <button class=""onclick=''>
+                    <span class="options-label">Upload meme</span>
+                </a>
+            </li>
+            <li>
+                <a class="options-link" href="/upload_video">
                     <img src="./ico/add-video.png" alt="">
-                    Upload video
-                </button>
-            </a>
-        </li>
-        <li>
-            <a href="">
-                <button class="" onclick="alert('Jos je u izdadi')">
+                    <span class="options-label">Upload video</span>
+                </a>
+            </li>
+            <li>
+                <a class="options-link" href="/myAcc/studio">
                     <img src="./ico/setting.png" alt="">
-                    Settings
-                </button>
-            </a>
-        </li>
-        <li>
-            <a href="/logout">
-                <button class=""onclick=''>
+                    <span class="options-label">Settings</span>
+                </a>
+            </li>
+            <li>
+                <a class="options-link" href="/logout">
                     <img src="./ico/logout.png" alt="">
-                    Logout
-                </button>
-            </a>
-        </li>
+                    <span class="options-label">Logout</span>
+                </a>
+            </li>
         <% } %>
-        <li>
-            <a href="https://drive.google.com/file/d/1XPcmuSOR-R9XqK6gUgGF7TuW9ywqh7RM/view?usp=drive_link">
-                <button class="" onclick=''>
-                    <img src="./ico/android.png" alt="">
-                    Download
-                </button>
-            </a>
-        </li>
     </ul>
-</div>
+</nav>

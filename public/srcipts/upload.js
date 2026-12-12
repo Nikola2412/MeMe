@@ -1,147 +1,90 @@
-const dropzone = document.getElementById("dropzone");
-const preview = document.getElementById("preview");
-const progressBar = document.getElementById("progress-bar");
-const progress = document.getElementById("progress");
+const dropzone = document.getElementById('dropzone');
+const fileInput = document.getElementById('imgInp');
+const preview = document.getElementById('preview');
+const uploadButton = document.getElementById('upload-button');
+const statusText = document.getElementById('upload-status');
+const files = [];
 
-dropzone.addEventListener("dragover", (event) => {
-  event.preventDefault();
-});
-let files = [];
-dropzone.addEventListener("drop", (event) => {
-    event.preventDefault();
-    var dFiles = event.dataTransfer.files;
-
-    let k = files.length;
-    for (let i = 0; i < dFiles.length; i++) {
-      const file = dFiles[i];
-      const reader = new FileReader();
-
-      reader.addEventListener("load", (event) => {
-        // Determine if file is an image
-        const extension = file.name.split('.')
-        const n = extension.length;
-        if (file.type.match(/image.*/) && (extension[n-1]=='jpg' || extension[n-1]=='png')) {
-          const div = document.createElement('div');
-          div.id = 'spoj';
-          const img = document.createElement("input");
-          const btn = document.createElement('button');
-          btn.className = 'btn';
-          const close = document.createElement('img');
-          close.className='close2';
-          close.src = './ico/close.png';
-          btn.appendChild(close);
-          img.className = 'imgpre';
-          img.id = 'slika ' + (k + i);
-          img.src = event.target.result;
-          img.setAttribute('type','image');
-          img.setAttribute('name','meme');
-          div.appendChild(btn);
-          div.appendChild(img);
-          btn.addEventListener('click',el=>{
-            let removeEl = btn.nextElementSibling.id.split(' ')[1];
-            const indexToDelete = files.findIndex(obj => obj.id == removeEl);
-            files.splice(indexToDelete, 1);
-            btn.parentElement.remove();
-          });
-          preview.appendChild(div);
-          files.push(
-            {
-              "id"    :(k + i),
-              "Slika" :dFiles[i]
-            }
-            );
-        }else {
-          alert('Samo slike u jpg ili png formatu')
+function addFiles(fileList) {
+    Array.from(fileList).forEach((file) => {
+        if (!['image/jpeg', 'image/png'].includes(file.type)) {
+            statusText.textContent = 'Only JPG and PNG images are supported.';
+            return;
         }
-      });
-      reader.readAsDataURL(file);
-    }
-    //console.log(files);
-  });
-const imgInp = document.getElementById('imgInp');
-dropzone.addEventListener(
-  "click",
-    (e) => {
-      if (imgInp) {
-        imgInp.click();
-      }
-    },
-    false
-  );
 
-  imgInp.onchange = evt => {
-    const [file] = imgInp.files
-    //console.log(file);
-    if (file) {
-      const div = document.createElement('div');
-      div.id = 'spoj';
-      const img = document.createElement("input");
-      const btn = document.createElement('button');
-      btn.className = 'btn';
-      const close = document.createElement('img');
-      close.className='close2';
-      close.src = './ico/close.png';
-      btn.appendChild(close);
-      img.className = 'imgpre';
-      img.id = 'slika ' + (files.length);
-      img.src = URL.createObjectURL(file);
-      img.setAttribute('type','image');
-      img.setAttribute('name','meme');
-      div.appendChild(btn);
-      div.appendChild(img);
-      btn.addEventListener('click',el=>{
-        let removeEl = btn.nextElementSibling.id.split(' ')[1];
-        const indexToDelete = files.findIndex(obj => obj.id == removeEl);
-        files.splice(indexToDelete, 1);
-        btn.parentElement.remove();
-      });
-      preview.appendChild(div);
-      files.push(
-        {
-          "id"    :(files.length),
-          "Slika" :file
-        }
-      );
-    }
-  }
+        const item = { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + files.length), file };
+        files.push(item);
 
-function imageToByteArray(file) {
-  return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.readAsArrayBuffer(file);
-      reader.onload = () => {
-        const buffer = reader.result;
-        const byteArray = new Uint8Array(buffer);
-        resolve(byteArray);
-      };
-    reader.onerror = () => {
-      reject(new Error('Failed to read image file'));
-        };
-  });
-}
-function  Upload(){
-  for (let i = 0; i < files.length; i++) {
-    const img = files[i].Slika;
-    const id = files[i].id;
-    imageToByteArray(img).then(async byteArray => {
-      var xmlhttp = new XMLHttpRequest();   // new HttpRequest instance 
-      var theUrl = "/upload_meme";
-      xmlhttp.open("POST", theUrl);
-      xmlhttp.setRequestHeader("Content-Type", "application/json");
-      xmlhttp.send(JSON.stringify({
-         "meme": byteArray 
-      }));
-      xmlhttp.onloadend = function() {
-        if (xmlhttp.status == 200) {
-          const indexToDelete = files.findIndex(obj => obj.id == id);
-          files.splice(indexToDelete, 1);
-          document.getElementById('slika ' + id).parentElement.remove();
-        } else {
-          window.alert("error " + this.status)
-        }
-      }; 
-    }).catch(error => {
-      alert(error);
+        const card = document.createElement('div');
+        card.className = 'preview-item';
+        card.dataset.id = item.id;
+
+        const image = document.createElement('img');
+        image.src = URL.createObjectURL(file);
+        image.alt = file.name;
+
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'preview-remove';
+        removeButton.setAttribute('aria-label', `Remove ${file.name}`);
+        removeButton.textContent = '×';
+        removeButton.addEventListener('click', () => {
+            const index = files.findIndex((entry) => entry.id === item.id);
+            if (index !== -1) files.splice(index, 1);
+            card.remove();
+            syncUploadButton();
+        });
+
+        card.append(image, removeButton);
+        preview.appendChild(card);
     });
-  }
+
+    syncUploadButton();
 }
+
+function syncUploadButton() {
+    uploadButton.disabled = files.length === 0;
+}
+
+dropzone?.addEventListener('click', () => fileInput.click());
+dropzone?.addEventListener('dragover', (event) => {
+    event.preventDefault();
+    dropzone.classList.add('is-dragging');
+});
+dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('is-dragging'));
+dropzone?.addEventListener('drop', (event) => {
+    event.preventDefault();
+    dropzone.classList.remove('is-dragging');
+    addFiles(event.dataTransfer.files);
+});
+fileInput?.addEventListener('change', () => addFiles(fileInput.files));
+
+uploadButton?.addEventListener('click', async () => {
+    if (!files.length) return;
+    uploadButton.disabled = true;
+    statusText.textContent = `Uploading 0 of ${files.length}...`;
+
+    let uploaded = 0;
+    while (files.length) {
+        const item = files[0];
+        const byteArray = new Uint8Array(await item.file.arrayBuffer());
+        const response = await fetch('/upload_meme', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ meme: Array.from(byteArray) })
+        });
+
+        if (!response.ok) {
+            statusText.textContent = await response.text();
+            uploadButton.disabled = false;
+            return;
+        }
+
+        uploaded += 1;
+        files.shift();
+        preview.querySelector(`[data-id="${item.id}"]`)?.remove();
+        statusText.textContent = `Uploaded ${uploaded} of ${uploaded + files.length}`;
+    }
+
+    statusText.textContent = 'Memes uploaded successfully.';
+});

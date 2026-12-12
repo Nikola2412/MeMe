@@ -1,36 +1,59 @@
-<div class="levi <%= typeof(mode) === "undefined"?'produzen':'skracen'%>" style="margin-left: 0;">
-    <div class="section 1">
+<nav class="levi <%= typeof(mode) === "undefined"?'produzen':'skracen'%>" aria-label="Primary navigation">
+    <div class="section">
         <ul>
             <li>
-                <a href="/">
-                    <button class="home <%= sada === 'home' ? 'sada' : '' %>">
-                        <img src="./ico/home.png" alt="">
-                        Home
+                <a class="sidebar-link" href="/">
+                    <button class="home <%= typeof sada !== 'undefined' && sada === 'home' ? 'sada' : '' %>" type="button">
+                        <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-5v-6.5h-7V21h-5a.5.5 0 0 1-.5-.5v-9.7Z"/>
+                        </svg>
+                        <span>Home</span>
                     </button>
                 </a>
             </li>
             <li>
-                <a href="/newest-memes">
-                    <button class="memes <%= sada === 'meme' ? 'sada' : '' %>">
-                        <img src="./ico/meme.png"  alt="">
-                        Memes
-                    </button>
-                </a>   
-            </li>
-        </ul>
-    </div>
-    <div class="line"></div>
-    <div class="section 2">
-        <ul>
-            <li>
-                <a href="/templates">
-                    <button class="template <%= sada === 'template' ? 'sada' : '' %>">
-                        <img src="./ico/template.png" alt="">
-                        Templates
+                <a class="sidebar-link" href="/newest-memes">
+                    <button class="memes <%= typeof sada !== 'undefined' && sada === 'meme' ? 'sada' : '' %>" type="button">
+                        <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="16" rx="3"/>
+                            <circle cx="8" cy="9" r="1.5"/>
+                            <path d="m5.5 17 4-4 3 3 2.5-2.5 3.5 3.5"/>
+                        </svg>
+                        <span>Memes</span>
                     </button>
                 </a>
             </li>
         </ul>
     </div>
     <div class="line"></div>
-</div>
+    <div class="section">
+        <ul>
+            <li>
+                <a class="sidebar-link" href="/templates">
+                    <button class="template <%= typeof sada !== 'undefined' && sada === 'template' ? 'sada' : '' %>" type="button">
+                        <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                        </svg>
+                        <span>Templates</span>
+                    </button>
+                </a>
+            </li>
+        </ul>
+    </div>
+    <div class="line"></div>
+    <div class="section">
+        <ul>
+            <li>
+                <a class="sidebar-download" href="https://drive.google.com/uc?export=download&id=1XPcmuSOR-R9XqK6gUgGF7TuW9ywqh7RM" target="_blank" rel="noopener noreferrer" aria-label="Download MeMe for Android">
+                    <svg class="download-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4"/>
+                    </svg>
+                    <span class="sidebar-label">Download</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>

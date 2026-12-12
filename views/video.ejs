@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="./style/video.css">
     <link rel="stylesheet" href="./style/break.css">
     <link rel="stylesheet" href="./style/theme.css">
+    <link rel="stylesheet" href="./style/modern.css">
     <%-include('icons')%>
     <title><%=video.ime + ' - Me||Me'%></title>
 </head>
@@ -35,16 +36,30 @@
                         </div>
                     </div>
                 </div>
-                <div class="more_from_this">
-                    <button class="title">
-                        <h3>From this creator</h3>
-                        <img class="arrow" src="./ico/up-arrow.png">
-                    </button>
-                    <div class="videos_from">
-                        
-                    </div>
-                </div>
             </div>
+            <section class="more_from_this" aria-labelledby="creator-videos-title">
+                <div class="creator-videos-heading">
+                    <h2 id="creator-videos-title">More from <%= video.name %></h2>
+                    <a href="/chanel?id=<%= video.id_kanala %>&mode=video">View channel</a>
+                </div>
+                <% if (creatorVideos.length) { %>
+                    <div class="videos_from">
+                        <% creatorVideos.forEach((creatorVideo) => { %>
+                            <a class="creator-video-card" href="/video?id=<%= creatorVideo.id %>">
+                                <img
+                                    class="creator-video-thumbnail"
+                                    src="./thubnails/<%= creatorVideo.id %>.jpg"
+                                    alt=""
+                                    loading="lazy"
+                                >
+                                <span class="creator-video-title"><%= creatorVideo.ime %></span>
+                            </a>
+                        <% }); %>
+                    </div>
+                <% } else { %>
+                    <p class="creator-videos-empty">No other videos from this creator yet.</p>
+                <% } %>
+            </section>
             <div class="next_section">
                 <h1>More videos:</h1>
                 <div class="next">

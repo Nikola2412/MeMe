@@ -1,16 +1,23 @@
-document.forms["loginForm"].addEventListener("submit", async (event) => {
+const loginForm = document.getElementById('loginForm');
+const submitButton = loginForm?.querySelector('[type="submit"]');
+
+loginForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const resp = await fetch(event.target.action, {
-      method: "POST",
-      body: new URLSearchParams(new FormData(event.target)),
-    }).catch(error => {
-        alert(error);
-    });
-    const body = await resp;
-    if(body.redirected){
-        this.location.href = './'
+    submitButton.disabled = true;
+
+    const response = await fetch(loginForm.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(loginForm))
+    }).catch(() => null);
+
+    if (response?.redirected) {
+        window.location.href = '/';
+    } else if (response) {
+        window.alert(await response.text());
+    } else {
+        window.alert('Could not contact the server.');
     }
-    else{
-        window.alert('Username or password is incorect')
-    }
-  });
+
+    submitButton.disabled = false;
+});

@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="./style/hover.css">
     <link rel="stylesheet" href="./style/theme.css">
     <link rel="stylesheet" href="./style/upload_meme.css">
+    <link rel="stylesheet" href="./style/modern.css">
     <%-include('icons')%>
     <title>Me||Me</title>
 
@@ -23,16 +24,22 @@
         <div class="desni">
             <%-include('options')%>
             <div class="container2">
-                <div class="drop">
-                    <div id="dropzone">
-                        <input accept="image/*" type='file' id="imgInp"/>
-                        <p>Upload file here</p>
+                <section class="upload-card">
+                    <div class="upload-heading">
+                        <p class="eyebrow">Create</p>
+                        <h1>Upload a meme</h1>
+                        <p>Choose one or more JPG or PNG images.</p>
                     </div>
-                    <div id="preview"></div>
-                    <div>
-                        <button onclick="Upload()" class="send"><p>Upload</p></button>
-                    </div>
-                </div>
+                    <button id="dropzone" class="dropzone" type="button">
+                        <img src="./ico/add-image.png" alt="">
+                        <strong>Choose or drop images</strong>
+                        <span>JPG or PNG</span>
+                    </button>
+                    <input accept="image/jpeg,image/png" type="file" id="imgInp" multiple hidden>
+                    <div id="preview" class="preview-grid"></div>
+                    <button id="upload-button" class="primary-button send" type="button" disabled>Upload memes</button>
+                    <p id="upload-status" class="form-status" aria-live="polite"></p>
+                </section>
             </div>
         </div>
     </div>

@@ -1,22 +1,26 @@
 <header>
     <div class="nav">
-            <div class="left">
-                <div class="lines">
-                    <div class="line1"></div>
-                    <div class="line2"></div>
-                    <div class="line3"></div>
-                </div>
-                <a href="/">
-                    <img class="logo" src="./images/meme.svg" width="100px"height="30px">
-                </a>
-            </div>
-            <input class="search" type="text" placeholder="Search..">
-            <img class="close" src="./ico/close.png" style="display: none;" width="35" height="35" alt="" srcset="">
-            <div class="right">
-                <img class = "lupa" src="./ico/magnifier.png" width="35" height="35" alt="">
-                <ul>
-                    <img class = "nalog" src="./images/profile.png" width="35" height="35" srcset="">
-                </ul>
-            </div>
+        <div class="left">
+            <button class="lines" type="button" aria-label="Toggle navigation">
+                <span class="line1"></span>
+                <span class="line2"></span>
+                <span class="line3"></span>
+            </button>
+            <a href="/" aria-label="MeMe home">
+                <img class="logo" src="./images/meme.svg" alt="MeMe">
+            </a>
         </div>
+        <input class="search" type="search" placeholder="Search memes and videos" aria-label="Search">
+        <button class="close" type="button" aria-label="Close search" style="display: none;">
+            <img src="./ico/close.png" alt="">
+        </button>
+        <div class="right">
+            <button class="lupa" type="button" aria-label="Open search">
+                <img src="./ico/magnifier.png" alt="">
+            </button>
+            <button class="account-button" type="button" aria-label="Open account menu">
+                <img class="nalog" src="./images/profile.png" alt="">
+            </button>
+        </div>
+    </div>
 </header>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style/nav.css">
+    <link rel="stylesheet" href="./style/main-page.css">
+    <link rel="stylesheet" href="./style/theme.css">
+    <link rel="stylesheet" href="./style/modern.css">
+    <%-include('icons')%>
+    <title>Not found - Me||Me</title>
+</head>
+<body>
+    <div class="fixovanje">
+        <%-include('nav')%>
+        <main class="container">
+            <%-include('leftmeni') %>
+            <section class="desni not-found">
+                <div class="not-found-card">
+                    <p class="eyebrow">404</p>
+                    <h1><%= message %></h1>
+                    <a class="primary-button" href="/">Back to home</a>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="./srcipts/js.js"></script>
+</body>
+</html>

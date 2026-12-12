@@ -15,15 +15,14 @@
 
 const videos = document.querySelector('.videos');
 const memes = document.querySelector('.desni .memes')
-const urlparams = this.location.href.split('?')[1];
-let mode = urlparams.split('mode=')[1];
+const urlParams = new URLSearchParams(window.location.search);
+let mode = urlParams.get('mode') === 'meme' ? 'meme' : 'video';
 pozovi();
 
 
 function addVideo(data){
-    while (memes.firstChild) {
-        memes.removeChild(memes.lastChild);
-    }
+    memes.replaceChildren();
+    videos.replaceChildren();
     data.forEach(el=>{
         let video = document.createElement('div')
         video.className = 'video';
@@ -36,21 +35,19 @@ function addVideo(data){
         link.appendChild(img);
         divslike.appendChild(link);
         video.appendChild(divslike)
-        let opis = document.createElement('div')
+        const opis = document.createElement('div')
         opis.className='opis';
         let naziv = document.createElement('h3')
         naziv.className = 'naziv';
         naziv.textContent = el.ime;
         opis.appendChild(naziv)
-        divslike.appendChild(opis)
         video.appendChild(opis)
         videos.appendChild(video)
     })
 }
 function addMeme(data){
-    while (videos.firstChild) {
-        videos.removeChild(videos.lastChild);
-    }
+    videos.replaceChildren();
+    memes.replaceChildren();
     data.forEach(el=>{
         const id = el.id;
         let link = document.createElement('a')
